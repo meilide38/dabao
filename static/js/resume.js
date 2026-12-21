@@ -37,6 +37,9 @@
       node.textContent = label;
       node.setAttribute("datetime", today.year + "-" + pad(today.month));
     });
+    document.querySelectorAll("[data-current-year]").forEach(node => {
+      node.textContent = String(today.year);
+    });
   }
 
   const today = chinaToday();
