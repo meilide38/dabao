@@ -363,6 +363,10 @@
     activeIndex = state.slide;
     setSlide(activeIndex, { scroll: false, history: false });
     showOverlay("menu", null, false);
+  } else if (!initialHash && state.overlay && state.overlay.type) {
+    activeIndex = state.slide;
+    setSlide(activeIndex, { scroll: false, history: false });
+    showOverlay(state.overlay.type, state.overlay.id || null, false);
   } else {
     activeIndex = state.slide;
     setSlide(activeIndex, { scroll: false, history: false });
