@@ -10,6 +10,14 @@ on:
       - "templates/**"
       - "static/**"
       - ".github/workflows/pages.yml"
+  pull_request:
+    branches: ["main"]
+    paths:
+      - "zola.toml"
+      - "content/**"
+      - "templates/**"
+      - "static/**"
+      - ".github/workflows/pages.yml"
   workflow_dispatch:
 
 permissions:
@@ -45,6 +53,7 @@ jobs:
           path: public
 
   deploy:
+    if: github.event_name != 'pull_request'
     needs: build
     environment:
       name: github-pages
