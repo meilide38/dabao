@@ -37,7 +37,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
 .cover-copy { max-width: 550px; margin: 25px 0 0; color: #c6d0c7; font-size: 15px; line-height: 1.9; }
 .cover-bottom { display: flex; align-items: center; gap: 12px; margin-top: 52px; color: #a9b5a9; font-size: 12px; }
 .scroll-mark { display: grid; width: 27px; height: 27px; place-items: center; border: 1px solid #6a796d; border-radius: 50%; color: var(--lime); }
-.cover-orbit { position: absolute; top: 13%; right: -12vw; width: min(66vw, 650px); aspect-ratio: 1; border: 1px solid rgba(213,237,120,.17); border-radius: 50%; }
+.cover-orbit { position: absolute; top: 13%; right: 0; width: min(60vw, 650px); aspect-ratio: 1; border: 1px solid rgba(213,237,120,.17); border-radius: 50%; }
 .cover-orbit::before, .cover-orbit::after { position: absolute; content: ""; border: 1px solid rgba(213,237,120,.12); border-radius: 50%; inset: 11%; }
 .cover-orbit::after { inset: 23%; }
 .cover-stamp, .end-mark { position: absolute; right: max(8vw, 32px); bottom: 12%; color: rgba(213,237,120,.18); font: 600 clamp(90px, 20vw, 220px)/1 Georgia, serif; letter-spacing: -.1em; }
