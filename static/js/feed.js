@@ -153,6 +153,17 @@
       countdownArrow.textContent = "↗";
       countdownLink.append(countdownTag, countdownTitle, countdownArrow);
       list.append(countdownLink);
+      const projectLink = document.createElement("a");
+      projectLink.className = "menu-item menu-item-link";
+      projectLink.href = "project/";
+      const projectTag = document.createElement("b");
+      projectTag.textContent = "L";
+      const projectTitle = document.createElement("span");
+      projectTitle.textContent = "项目档案 · LIFE OS";
+      const projectArrow = document.createElement("i");
+      projectArrow.textContent = "↗";
+      projectLink.append(projectTag, projectTitle, projectArrow);
+      list.append(projectLink);
       heading.append(list);
       overlayContent.append(heading);
     } else if (type === "detail" && id) {

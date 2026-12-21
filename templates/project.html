@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17231d">
+  <meta name="description" content="{{ page.description }}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ page.title }}">
+  <meta property="og:description" content="{{ page.description }}">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%2317231d'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='32' font-weight='700' fill='%23d6ec8a'%3EA.%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="{{ get_url(path='css/project.css') }}?v=1">
+  <title>{{ page.title }}｜个人工作档案</title>
+</head>
+<body class="pj-page">
+  {% set data = load_data(path="project.json") %}
+  <header class="pj-bar">
+    <a class="pj-brand" href="{{ config.base_url }}/" aria-label="返回个人工作档案"><span class="brand-dot">A.</span><span>工作档案</span></a>
+    <nav class="pj-nav" aria-label="页面操作">
+      <span class="pj-nav-count">{{ data.stats.docs }} 份文档 · {{ data.stats.files }} 个文件</span>
+      <a class="pj-nav-link" href="{{ config.base_url }}/">← 返回首页</a>
+    </nav>
+  </header>
+
+  <main class="pj-wrap">
+    <section class="pj-hero" aria-labelledby="pj-title">
+      <div class="pj-hero-copy">
+        <p class="pj-eyebrow">项目档案 <span>·</span> LIFE OS</p>
+        <h1 id="pj-title">把经验，变成<br><em>可复用的资产。</em></h1>
+        <p class="pj-lead">{{ data.tagline }}</p>
+        <p class="pj-hero-note">这里公开的是项目的产品文档、架构设计、AI 规则与工程源码；个人书稿与签名密钥不在公开范围内。</p>
+      </div>
+      <div class="pj-stats" aria-label="项目统计">
+        <div class="pj-stat"><b>{{ data.stats.docs }}</b><span>份设计文档</span></div>
+        <div class="pj-stat"><b>{{ data.stats.files }}</b><span>个工程文件</span></div>
+        <div class="pj-stat"><b>{{ data.stats.lines }}</b><span>行源码与配置</span></div>
+        <div class="pj-stat"><b>{{ data.stats.zip_kb }}<i>KB</i></b><span>源码包</span></div>
+      </div>
+    </section>
+
+    <section class="pj-overview" aria-label="项目概览">
+      <article class="pj-card">
+        <p class="pj-card-no">01 / 定位</p>
+        <h2>原始记录负责证明</h2>
+        <p>不是让 AI 猜一个人是什么性格，而是以原始证据为底座的个人知识系统：保存、理解、关联、检索、复用、演进。</p>
+      </article>
+      <article class="pj-card">
+        <p class="pj-card-no">02 / 形态</p>
+        <h2>本地优先</h2>
+        <p>Android 与 Linux 安装后本地运行核心服务，数据、索引和配置默认保存在本机；无网络时仍可查看、搜索和编辑。</p>
+      </article>
+      <article class="pj-card">
+        <p class="pj-card-no">03 / 边界</p>
+        <h2>证据先于结论</h2>
+        <p>严格区分本人表达、收藏与转发、第三方表达和 AI 推断；时间状态与来源归属分开判断，不把讨论过写成做成过。</p>
+      </article>
+    </section>
+
+    <section class="pj-block" aria-labelledby="pj-docs-title">
+      <div class="pj-block-head">
+        <div>
+          <p class="pj-kicker">DOCUMENTS</p>
+          <h2 id="pj-docs-title">设计与规则文档</h2>
+        </div>
+        <p class="pj-block-note">共 {{ data.stats.docs }} 份，约 {{ data.stats.doc_chars }} 字。点击左侧目录切换阅读。</p>
+      </div>
+
+      <div class="pj-docs-shell">
+        <aside class="pj-doc-nav" aria-label="文档目录">
+          {% set_global current_group = "" %}
+          {% for doc in data.docs %}
+            {% if doc.group != current_group %}
+              {% if current_group != "" %}</div>{% endif %}
+              <p class="pj-doc-group">{{ doc.group }}</p>
+              <div class="pj-doc-group-list">
+              {% set_global current_group = doc.group %}
+            {% endif %}
+            <button type="button" class="pj-doc-tab{% if loop.first %} is-active{% endif %}" data-doc-target="{{ doc.id }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">
+              <span>{{ doc.title }}</span>
+              <i>{{ doc.path }}</i>
+            </button>
+          {% endfor %}
+          {% if current_group != "" %}</div>{% endif %}
+        </aside>
+
+        <div class="pj-doc-stage">
+          {% for doc in data.docs %}
+          <article class="pj-doc-panel{% if loop.first %} is-active{% endif %}" id="doc-{{ doc.id }}" data-doc-panel>
+            <header class="pj-doc-head">
+              <p class="pj-doc-path">{{ doc.group }} · {{ doc.path }}</p>
+              <h3>{{ doc.title }}</h3>
+              <p class="pj-doc-summary">{{ doc.summary }}</p>
+            </header>
+            <div class="pj-doc-body">
+              {{ doc.html | safe }}
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section class="pj-block" aria-labelledby="pj-code-title">
+      <div class="pj-block-head">
+        <div>
+          <p class="pj-kicker">SOURCE</p>
+          <h2 id="pj-code-title">工程源码与配置</h2>
+        </div>
+        <p class="pj-block-note">{{ data.stats.files }} 个文件、{{ data.stats.lines }} 行。可按模块筛选或搜索路径，点击展开查看。</p>
+      </div>
+
+      <div class="pj-code-shell" data-project-src="{{ get_url(path='project.json') }}">
+        <div class="pj-code-tools">
+          <div class="pj-code-filters" role="group" aria-label="按模块筛选">
+            <button type="button" data-file-group="all" aria-pressed="true">全部 <span>{{ data.stats.files }}</span></button>
+            {% for g in data.groups %}
+            <button type="button" data-file-group="{{ g.name }}" aria-pressed="false">{{ g.name }} <span>{{ g.count }}</span></button>
+            {% endfor %}
+          </div>
+          <label class="pj-code-search">
+            <span class="sr-only">搜索文件路径</span>
+            <input id="pj-file-search" type="search" placeholder="搜索文件路径，如 MainActivity、db.rs…" autocomplete="off" spellcheck="false">
+          </label>
+        </div>
+        <p class="pj-code-result" data-file-result>正在加载文件…</p>
+        <div class="pj-code-list" data-file-list></div>
+      </div>
+    </section>
+
+    <section class="pj-download" aria-label="下载与说明">
+      <div>
+        <p class="pj-kicker">DOWNLOAD</p>
+        <h2>完整工程源码包</h2>
+        <p>公开的 {{ data.stats.files }} 个工程文件打包为 {{ data.stats.zip_kb }} KB 的压缩包；不含个人书稿、签名密钥与 /.git 历史。</p>
+      </div>
+      <a class="pj-download-btn" href="{{ get_url(path='project/life-os-engineering-source.zip') }}" download>下载源码包 <span>↓</span></a>
+    </section>
+
+    <footer class="pj-foot">
+      <p>LIFE OS · 项目档案 <span>／</span> 个人工作档案</p>
+      <nav aria-label="其他页面">
+        <a href="{{ config.base_url }}/resume/">个人简历</a>
+        <a href="{{ config.base_url }}/countdown/">倒数日档案</a>
+        <a href="{{ config.base_url }}/">返回首页</a>
+      </nav>
+    </footer>
+  </main>
+
+  <script src="{{ get_url(path='js/project.js') }}?v=1" defer></script>
+</body>
+</html>

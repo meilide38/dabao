@@ -176,6 +176,7 @@ title = "沟通观察与能力交付"
       <a class="contact-link" href="https://github.com/meilide38" target="_blank" rel="noopener">通过 GitHub 主页联系 <span>↗</span></a>
       <a class="resume-link" href="resume/">查看个人简历 <span>↗</span></a>
       <a class="countdown-link" href="countdown/">翻看倒数日档案 <span>↗</span></a>
+      <a class="project-link" href="project/">查看项目档案 <span>↗</span></a>
       <button class="restart-button" type="button" data-go-first>回到第一屏 ↑</button>
     </div>
     <span class="end-mark" aria-hidden="true">A.</span>
@@ -187,6 +188,7 @@ title = "沟通观察与能力交付"
   <span class="capsule-progress"><b id="progress-current">01</b><i>/</i><span id="progress-total">10</span></span>
   <a class="capsule-resume" href="resume/">简历</a>
   <a class="capsule-countdown" href="countdown/">倒数日</a>
+  <a class="capsule-project" href="project/">项目</a>
   <button class="capsule-menu" type="button" data-open-menu>目录 <span>☰</span></button>
 </div>
 

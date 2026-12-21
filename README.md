@@ -25,6 +25,19 @@
 
 页面按年份归档，显示每条记录「已经 / 还有多少天」，支持按状态、阶段筛选和关键词搜索。数据在构建时读取，无需额外接口。
 
+## 项目档案页面
+
+独立项目页：https://meilide38.github.io/dabao/project/
+
+- 页面内容源：`content/project.md`
+- 页面模板：`templates/project.html`
+- 页面样式：`static/css/project.css`
+- 页面交互：`static/js/project.js`
+- 项目数据：`static/project.json`（设计文档、源码文件与统计）
+- 源码压缩包：`static/project/life-os-engineering-source.zip`
+
+页面展示 LIFE OS 产品 / 架构 / AI 规则文档与工程源码，支持文档切换、源码筛选和路径搜索。个人书稿与签名密钥不包含在公开内容中。首页顶部胶囊、目录浮层和结尾屏均有入口。
+
 ## 技术结构
 
 - **Zola 0.23.6**：Rust 编写的静态网站生成器。
