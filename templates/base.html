@@ -2,36 +2,19 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#18231f">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17231d">
   <meta name="description" content="{{ config.description }}">
   <meta property="og:type" content="website">
   <meta property="og:title" content="{{ config.title }}">
   <meta property="og:description" content="{{ config.description }}">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%2318231f'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='32' font-weight='700' fill='%23d6ec8a'%3EA.%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%2317231d'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='32' font-weight='700' fill='%23d6ec8a'%3EA.%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="{{ get_url(path='css/site.css') }}">
   <title>{% block title %}{{ config.title }}{% endblock title %}</title>
 </head>
 <body>
-  <a class="skip-link" href="#main">跳到正文</a>
-  <header class="site-header">
-    <a class="wordmark" href="{{ config.base_url }}/" aria-label="返回首页">
-      <span class="wordmark-mark">A.</span>
-      <span>工作档案</span>
-    </a>
-    <nav class="site-nav" aria-label="主导航">
-      <a href="{{ config.base_url }}/#patterns">沟通观察</a>
-      <a href="{{ config.base_url }}/#delivery">能力交付</a>
-      <a href="{{ config.base_url }}/#workflow">合作方式</a>
-    </nav>
-  </header>
-  <main id="main">
-    {% block content %}{% endblock content %}
-  </main>
-  <footer class="site-footer">
-    <span>个人工作档案</span>
-    <span>以真实接触和可说明的交付范围为准</span>
-    <a href="https://github.com/meilide38" target="_blank" rel="noopener">GitHub：meilide38 ↗</a>
-  </footer>
+  <a class="skip-link" href="#s1">跳到正文</a>
+  {% block content %}{% endblock content %}
+  <script src="{{ get_url(path='js/feed.js') }}" defer></script>
 </body>
 </html>
