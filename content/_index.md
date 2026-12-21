@@ -1,7 +1,6 @@
 +++
 title = "沟通观察与能力交付"
 +++
-
 <section class="hero">
   <div class="hero-inner wrap">
     <p class="eyebrow">PERSONAL WORK PROFILE <span> / 2026</span></p>
@@ -21,14 +20,12 @@ title = "沟通观察与能力交付"
     <span>DELIVER</span>
   </div>
 </section>
-
 <section class="section wrap" id="patterns">
   <div class="section-heading">
     <p class="eyebrow">01 / COMMUNICATION</p>
     <h2>三类表达，<br><em>三种偏离问题的方式。</em></h2>
     <p class="section-lead">分类针对的是一句话在对话中起到的作用，不是给说话人贴人格标签。判断前要看上下文；单独一句话通常不足以证明对方的动机。</p>
   </div>
-
   <div class="pattern-grid">
     <article class="pattern-card">
       <div class="card-top"><span>01</span><span>PERSONAL ATTACK</span></div>
@@ -41,7 +38,6 @@ title = "沟通观察与能力交付"
       </div>
       <div class="response"><b>把话题拉回事情</b><p>“先不评价人。具体是哪项判断或行为有问题？”</p></div>
     </article>
-
     <article class="pattern-card">
       <div class="card-top"><span>02</span><span>QUALIFICATION DENIAL</span></div>
       <h3>否定资格</h3>
@@ -53,7 +49,6 @@ title = "沟通观察与能力交付"
       </div>
       <div class="response"><b>不争资格，检查观点</b><p>“我有没有资格先放一边，就事论事。”</p></div>
     </article>
-
     <article class="pattern-card">
       <div class="card-top"><span>03</span><span>PROVOCATION</span></div>
       <h3>激将法</h3>
@@ -66,7 +61,6 @@ title = "沟通观察与能力交付"
       <div class="response"><b>按目标和风险决定</b><p>“我先看目标、成本和风险，不靠挑衅做决定。”</p></div>
     </article>
   </div>
-
   <aside class="evidence-note">
     <div class="evidence-mark">!</div>
     <div>
@@ -75,7 +69,6 @@ title = "沟通观察与能力交付"
     </div>
   </aside>
 </section>
-
 <section class="delivery-section" id="delivery">
   <div class="wrap">
     <div class="section-heading">
@@ -83,7 +76,6 @@ title = "沟通观察与能力交付"
       <h2>不只列出会什么，<br><em>更要说清楚能交付什么。</em></h2>
       <p class="section-lead">以下按实际接触过的工作内容整理。重点是能承接的具体任务、能留下的结果，以及需要由其他岗位确认的边界。</p>
     </div>
-
     <div class="work-grid">
       <article class="work-card">
         <div class="work-meta"><span>A / 01</span><span>ORDER OPERATIONS</span></div>
@@ -98,7 +90,6 @@ title = "沟通观察与能力交付"
         <div class="deliverable"><b>可交付</b><span>订单台账、生产进度表、规格核对表、异常待确认清单</span></div>
         <div class="tool-tags"><span>Excel</span><span>ERP</span><span>订单沟通</span></div>
       </article>
-
       <article class="work-card">
         <div class="work-meta"><span>A / 02</span><span>PREPRESS</span></div>
         <h3>印前核对与包装印刷流程</h3>
@@ -113,7 +104,6 @@ title = "沟通观察与能力交付"
         <div class="boundary"><b>工作边界</b>不代替设计师审核文件内容，也不代替机长判断上机颜色和印刷效果。</div>
         <div class="tool-tags"><span>CTP</span><span>印前核对</span><span>工单</span></div>
       </article>
-
       <article class="work-card">
         <div class="work-meta"><span>A / 03</span><span>DESKTOP & IT SUPPORT</span></div>
         <h3>桌面支持与基础技术处理</h3>
@@ -128,7 +118,6 @@ title = "沟通观察与能力交付"
         <div class="boundary"><b>工作边界</b>以常见故障和基础环境处理为主；复杂硬件维修、企业级安全运维和定制系统开发不作超范围承诺。</div>
         <div class="tool-tags"><span>Linux</span><span>VMware</span><span>Shell</span></div>
       </article>
-
       <article class="work-card">
         <div class="work-meta"><span>A / 04</span><span>IMAGE & DESIGN SUPPORT</span></div>
         <h3>图像处理与设计辅助</h3>
@@ -145,7 +134,6 @@ title = "沟通观察与能力交付"
     </div>
   </div>
 </section>
-
 <section class="workflow-section wrap" id="workflow">
   <div class="section-heading">
     <p class="eyebrow">03 / WORKFLOW</p>
