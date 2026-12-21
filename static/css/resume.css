@@ -71,7 +71,7 @@ a:focus-visible,button:focus-visible { outline: 2px solid var(--lime); outline-o
 .resume-foot a { color: #4f6032; border-bottom: 1px solid #b9c68f; text-decoration: none; }
 .resume-foot-meta { font: 11px ui-monospace,SFMono-Regular,Menlo,monospace; }
 @media (min-width: 721px) and (min-height: 780px) {
-  .resume-wrap { padding-top: 12px; }
+  .resume-wrap { padding-top: 8px; }
 }
 @media (max-width: 900px) and (min-width: 721px) {
   .resume-content { grid-template-columns: minmax(280px,.78fr) minmax(0,1.22fr); }
@@ -122,7 +122,7 @@ a:focus-visible,button:focus-visible { outline: 2px solid var(--lime); outline-o
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .resume-sheet { animation: none; } }
 
 @media screen and (min-width: 901px) and (max-height: 820px) {
-  .resume-wrap { padding: 6px 0 6px; }
+  .resume-wrap { padding: 2px 0 2px; }
   .resume-hero { padding: 8px 30px; }
   .resume-hero h1 { font-size: 50px; }
   .resume-eyebrow { margin-bottom: 3px; }
