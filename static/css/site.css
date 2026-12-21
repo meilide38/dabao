@@ -155,6 +155,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
   .sample-panel p { font-size: 11.5px; }
   .reply-line { gap: 9px; margin-top: 17px; font-size: 12px; }
   .slide-side-note { right: 9px; font-size: 9px; }
+  .ability-inner, .workflow-inner { width: calc(100% - 82px); margin-left: 21px; margin-right: auto; }
   .ability-inner h2 { font-size: clamp(37px, 9vw, 52px); }
   .ability-inner .slide-lead { font-size: 13px; }
   .ability-points { grid-template-columns: 1fr; gap: 3px; margin-top: 20px; }
