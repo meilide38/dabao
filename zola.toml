@@ -1,0 +1,10 @@
+base_url = "https://meilide38.github.io/dabao"
+title = "个人工作档案｜沟通观察与能力交付"
+description = "三类沟通表达的观察，以及生产跟单、印前核对、基础技术支持和图像处理等可交付工作。"
+default_language = "zh"
+compile_sass = false
+build_search_index = false
+minify_html = true
+
+[markdown]
+highlight_code = false
