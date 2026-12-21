@@ -1,4 +1,5 @@
 name: Build and deploy Zola portfolio
+# Static content is built by Zola and published through Pages artifacts.
 
 on:
   push:
