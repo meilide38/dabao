@@ -1,6 +1,9 @@
 (() => {
   "use strict";
 
+  // 出生日期只保存在脚本中用于计算，不进页面可见内容。
+  const BIRTH_DATE = { year: 2004, month: 7, day: 25 };
+
   const chinaToday = () => {
     const parts = new Intl.DateTimeFormat("en-CA", {
       timeZone: "Asia/Shanghai",
@@ -13,18 +16,19 @@
 
   const pad = value => String(value).padStart(2, "0");
 
+  function calculateAge(today, birth) {
+    let years = today.year - birth.year;
+    let months = today.month - birth.month;
+    if (today.day < birth.day) months -= 1;
+    if (months < 0) { years -= 1; months += 12; }
+    return { years, months };
+  }
+
   function updateAge(today) {
     const node = document.querySelector("[data-age]");
     if (!node) return;
-    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(node.dataset.birthdate || "");
-    if (!match) return;
-
-    const [, birthYear, birthMonth, birthDay] = match.map(Number);
-    let years = today.year - birthYear;
-    let months = today.month - birthMonth;
-    if (today.day < birthDay) months -= 1;
-    if (months < 0) { years -= 1; months += 12; }
-    node.textContent = years + " 岁 " + months + " 个月";
+    const { years, months } = calculateAge(today, BIRTH_DATE);
+    node.textContent = months > 0 ? years + "岁" + months + "个月" : years + "岁";
   }
 
   function updateCurrentMonth(today) {
