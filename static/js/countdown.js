@@ -114,7 +114,10 @@
       if (match) visible += 1;
     });
     yearBlocks.forEach(block => {
-      block.hidden = !Array.from(block.querySelectorAll(".cd-card")).some(card => !card.hidden);
+      const visibleCards = Array.from(block.querySelectorAll(".cd-card")).filter(card => !card.hidden);
+      block.hidden = visibleCards.length === 0;
+      const grid = block.querySelector(".cd-grid");
+      if (grid) grid.classList.toggle("cd-grid-single", visibleCards.length === 1);
     });
     if (resultEl) resultEl.textContent = "显示 " + visible + " / " + cards.length + " 条";
     if (emptyEl) emptyEl.hidden = visible !== 0;
