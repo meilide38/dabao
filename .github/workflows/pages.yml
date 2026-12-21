@@ -45,11 +45,8 @@ jobs:
         run: |
           DEPLOY_VERSION="$(date +'%Y%m%d%H%M')-r${GITHUB_RUN_NUMBER}.${GITHUB_RUN_ATTEMPT}"
           BUILD_TIME="$(date --iso-8601=seconds)"
-          SHORT_SHA="${GITHUB_SHA::7}"
-
           echo "deploy_version=$DEPLOY_VERSION" >> "$GITHUB_OUTPUT"
           echo "build_time=$BUILD_TIME" >> "$GITHUB_OUTPUT"
-          echo "short_sha=$SHORT_SHA" >> "$GITHUB_OUTPUT"
 
           {
             echo "## 网站部署记录"
