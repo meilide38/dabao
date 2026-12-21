@@ -9,7 +9,7 @@ fn document() -> Document {
 fn render() {
     let doc = document();
     let Some(root) = doc.get_element_by_id("app") else { return; };
-    root.set_inner_html(r#"
+    root.set_inner_html(r##"
 <header class="topbar"><a class="brand" href="#top"><span class="brand-mark">A.</span><span>PERSONAL / WORK PORTFOLIO</span></a><nav><a href="#language">语言样本</a><a href="#delivery">交付能力</a><a href="#contact">合作方式</a></nav></header>
 <main id="top">
 <section class="hero wrap">
@@ -58,7 +58,7 @@ fn render() {
 <section class="contact wrap" id="contact"><div class="section-label"><span>05</span><span>WORK WITH ME</span></div><h2>从一件明确的事开始。</h2><p>适合从订单资料整理、生产跟进、印前基础核对、设备与软件问题排查、图片处理等具体任务开始合作。先讲清楚要解决什么，再确认交付标准。</p><div class="contact-note"><span>工作方式</span><b>需求确认 → 执行处理 → 结果交付 → 问题说明</b></div><a class="report-link" href="reports/21%E5%A4%A9%E6%97%A5%E5%B8%B8%E5%AF%B9%E8%AF%9D%E8%A7%82%E5%AF%9F%E6%8A%A5%E5%91%8A.md">查看 21 天完整观察报告 ↗</a></section>
 </main>
 <footer class="footer"><span>PERSONAL WORK PORTFOLIO / 2026</span><span>以真实经历为基础 · 不虚构项目与业绩</span></footer>
-"#);
+"##);
 }
 
 fn install_filters() {
@@ -73,14 +73,14 @@ fn install_filters() {
         let callback = Closure::<dyn FnMut(Event)>::new(move |_event: Event| {
             let Ok(all_buttons) = doc_for_click.query_selector_all(".filter") else { return; };
             for j in 0..all_buttons.length() {
-                if let Some(item) = all_buttons.item(j) {
+                if let Some(item) = all_buttons.item(j).and_then(|n| n.dyn_into::<Element>().ok()) {
                     let active = item.get_attribute("data-filter").as_deref() == Some(filter.as_str());
                     let _ = item.set_attribute("class", if active { "filter active" } else { "filter" });
                 }
             }
             let Ok(cards) = doc_for_click.query_selector_all(".quote-card") else { return; };
             for j in 0..cards.length() {
-                if let Some(card) = cards.item(j) {
+                if let Some(card) = cards.item(j).and_then(|n| n.dyn_into::<Element>().ok()) {
                     let kind = card.get_attribute("data-kind").unwrap_or_default();
                     let show = filter == "all" || filter == kind;
                     let _ = card.set_attribute("hidden", if show { "" } else { "true" });
