@@ -25,7 +25,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
 .skip-link:focus { top: calc(var(--safe-top) + 12px); }
 .feed { position: fixed; inset: 0; height: 100vh; height: 100dvh; overflow-x: hidden; overflow-y: auto; overscroll-behavior-y: contain; scroll-snap-type: y mandatory; scroll-behavior: smooth; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .feed::-webkit-scrollbar { display: none; }
-.slide { position: relative; display: flex; min-height: 100vh; min-height: 100dvh; width: 100%; overflow: hidden; scroll-snap-align: start; scroll-snap-stop: always; isolation: isolate; }
+.slide { position: relative; display: flex; height: 100vh; height: 100dvh; min-height: 100vh; min-height: 100dvh; width: 100%; overflow: hidden; scroll-snap-align: start; scroll-snap-stop: always; isolation: isolate; }
 .slide-inner { position: relative; z-index: 2; width: min(100% - 44px, 920px); margin: auto; padding: calc(90px + var(--safe-top)) 0 calc(78px + var(--safe-bottom)); }
 .slide-cover { color: #f6f4e9; background: var(--forest); }
 .cover-inner { width: min(100% - 48px, 940px); padding-top: calc(112px + var(--safe-top)); padding-bottom: calc(90px + var(--safe-bottom)); }
