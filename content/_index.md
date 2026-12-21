@@ -3,9 +3,9 @@ title = "沟通观察与能力交付"
 +++
 <section class="hero">
   <div class="hero-inner wrap">
-    <p class="eyebrow">PERSONAL WORK PROFILE <span> / 2026</span></p>
+    <p class="eyebrow">个人工作档案 <span>· 2026</span></p>
     <h1>把话说清楚，<br><em>把事情做完。</em></h1>
-    <p class="hero-copy">先看三类容易让沟通偏离问题本身的表达，再看我能实际承接、处理并交付哪些工作。这里区分记录、判断和示例，不把猜测写成事实，也不把接触过的工具包装成专业认证。</p>
+    <p class="hero-copy">先整理三类容易让讨论偏离问题本身的表达，再说明我能实际承接、处理并交付的工作。这里把记录、判断和示例分开，不把猜测写成事实，也不把接触过的工具说成专业认证。</p>
     <div class="hero-index">
       <span><b>01</b> 沟通观察</span>
       <span><b>02</b> 能力交付</span>
@@ -13,22 +13,20 @@ title = "沟通观察与能力交付"
     </div>
   </div>
   <div class="hero-side" aria-hidden="true">
-    <span>OBSERVE</span>
-    <span>↓</span>
-    <span>VERIFY</span>
-    <span>↓</span>
-    <span>DELIVER</span>
+    <span>观察</span>
+    <span>核对</span>
+    <span>交付</span>
   </div>
 </section>
 <section class="section wrap" id="patterns">
   <div class="section-heading">
-    <p class="eyebrow">01 / COMMUNICATION</p>
+    <p class="eyebrow">01 / 沟通观察</p>
     <h2>三类表达，<br><em>三种偏离问题的方式。</em></h2>
     <p class="section-lead">分类针对的是一句话在对话中起到的作用，不是给说话人贴人格标签。判断前要看上下文；单独一句话通常不足以证明对方的动机。</p>
   </div>
   <div class="pattern-grid">
     <article class="pattern-card">
-      <div class="card-top"><span>01</span><span>PERSONAL ATTACK</span></div>
+      <div class="card-top"><span>01</span><span>对人的贬低</span></div>
       <h3>人身攻击</h3>
       <p class="definition">把讨论从观点或行为转向对人的羞辱、贬低，回避具体问题本身。</p>
       <div class="sample">
@@ -39,7 +37,7 @@ title = "沟通观察与能力交付"
       <div class="response"><b>把话题拉回事情</b><p>“先不评价人。具体是哪项判断或行为有问题？”</p></div>
     </article>
     <article class="pattern-card">
-      <div class="card-top"><span>02</span><span>QUALIFICATION DENIAL</span></div>
+      <div class="card-top"><span>02</span><span>质疑发言资格</span></div>
       <h3>否定资格</h3>
       <p class="definition">不先回应观点是否成立，而是质疑对方有没有资格提出意见。</p>
       <div class="sample">
@@ -50,7 +48,7 @@ title = "沟通观察与能力交付"
       <div class="response"><b>不争资格，检查观点</b><p>“我有没有资格先放一边，就事论事。”</p></div>
     </article>
     <article class="pattern-card">
-      <div class="card-top"><span>03</span><span>PROVOCATION</span></div>
+      <div class="card-top"><span>03</span><span>情绪施压</span></div>
       <h3>激将法</h3>
       <p class="definition">通过质疑胆量、能力或面子施压，诱导对方在情绪推动下行动。</p>
       <div class="sample">
@@ -72,13 +70,13 @@ title = "沟通观察与能力交付"
 <section class="delivery-section" id="delivery">
   <div class="wrap">
     <div class="section-heading">
-      <p class="eyebrow">02 / WHAT I CAN DELIVER</p>
+      <p class="eyebrow">02 / 能力交付</p>
       <h2>不只列出会什么，<br><em>更要说清楚能交付什么。</em></h2>
       <p class="section-lead">以下按实际接触过的工作内容整理。重点是能承接的具体任务、能留下的结果，以及需要由其他岗位确认的边界。</p>
     </div>
     <div class="work-grid">
       <article class="work-card">
-        <div class="work-meta"><span>A / 01</span><span>ORDER OPERATIONS</span></div>
+        <div class="work-meta"><span>A / 01</span><span>订单与台账</span></div>
         <h3>生产跟单与订单执行</h3>
         <p>接触过包装产品订单、规格沟通、开工单录入、生产记录和进度跟进。可以协助把零散订单信息整理成可追踪的记录。</p>
         <ul>
@@ -91,7 +89,7 @@ title = "沟通观察与能力交付"
         <div class="tool-tags"><span>Excel</span><span>ERP</span><span>订单沟通</span></div>
       </article>
       <article class="work-card">
-        <div class="work-meta"><span>A / 02</span><span>PREPRESS</span></div>
+        <div class="work-meta"><span>A / 02</span><span>印前与工单</span></div>
         <h3>印前核对与包装印刷流程</h3>
         <p>接触过 UV / 普通印刷流程和 CTP 管理。可按工艺要求检查文件关键项目，发现不确定项及时反馈确认。</p>
         <ul>
@@ -105,7 +103,7 @@ title = "沟通观察与能力交付"
         <div class="tool-tags"><span>CTP</span><span>印前核对</span><span>工单</span></div>
       </article>
       <article class="work-card">
-        <div class="work-meta"><span>A / 03</span><span>DESKTOP & IT SUPPORT</span></div>
+        <div class="work-meta"><span>A / 03</span><span>设备与环境</span></div>
         <h3>桌面支持与基础技术处理</h3>
         <p>接触过电脑、打印机、摄像设备的常见问题处理，以及 Linux 环境、虚拟机、软件安装和部署联调。</p>
         <ul>
@@ -119,7 +117,7 @@ title = "沟通观察与能力交付"
         <div class="tool-tags"><span>Linux</span><span>VMware</span><span>Shell</span></div>
       </article>
       <article class="work-card">
-        <div class="work-meta"><span>A / 04</span><span>IMAGE & DESIGN SUPPORT</span></div>
+        <div class="work-meta"><span>A / 04</span><span>图片与版面</span></div>
         <h3>图像处理与设计辅助</h3>
         <p>使用过 Photoshop、Illustrator 和 CorelDRAW，可围绕明确要求完成基础图片处理、图形编辑和印前文件整理。</p>
         <ul>
@@ -136,7 +134,7 @@ title = "沟通观察与能力交付"
 </section>
 <section class="workflow-section wrap" id="workflow">
   <div class="section-heading">
-    <p class="eyebrow">03 / WORKFLOW</p>
+    <p class="eyebrow">03 / 合作方式</p>
     <h2>先确认，再动手。</h2>
     <p class="section-lead">合作不从一句“我都会”开始，而从任务范围和验收标准开始。</p>
   </div>
@@ -150,4 +148,5 @@ title = "沟通观察与能力交付"
     <p>不虚构客户案例，不编造业绩数字，不把“讨论过”写成“做成过”。</p>
     <strong>能做什么，用具体结果说明。</strong>
   </div>
+  <p class="contact-line">有具体任务，可以通过 GitHub 主页联系：<a href="https://github.com/meilide38" target="_blank" rel="noopener">github.com/meilide38 ↗</a></p>
 </section>
