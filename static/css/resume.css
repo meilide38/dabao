@@ -71,7 +71,6 @@ a:focus-visible,button:focus-visible { outline: 2px solid var(--lime); outline-o
 .resume-foot-meta { font: 11px ui-monospace,SFMono-Regular,Menlo,monospace; }
 @media (min-width: 721px) and (min-height: 780px) {
   .resume-wrap { padding-top: 12px; }
-  .resume-sheet { max-height: calc(100vh - 70px); }
 }
 @media (max-width: 900px) and (min-width: 721px) {
   .resume-content { grid-template-columns: minmax(280px,.78fr) minmax(0,1.22fr); }
