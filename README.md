@@ -2,6 +2,17 @@
 
 网站地址：https://meilide38.github.io/dabao/
 
+## 个人简历页面
+
+独立简历页：https://meilide38.github.io/dabao/resume/
+
+- 页面内容源：`content/resume.md`
+- 页面模板：`templates/resume.html`
+- 页面样式：`static/css/resume.css`
+- 打印交互：`static/js/resume.js`
+
+简历页沿用网站的森林绿、纸白与莱姆绿配色，支持手机浏览，并提供「打印 / 保存 PDF」按钮和 A4 打印样式。首页顶部胶囊、目录浮层和结尾屏均有入口。
+
 ## 技术结构
 
 - **Zola 0.23.6**：Rust 编写的静态网站生成器。

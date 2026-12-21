@@ -131,6 +131,17 @@
         });
         list.append(button);
       });
+      const resumeLink = document.createElement("a");
+      resumeLink.className = "menu-item menu-item-link";
+      resumeLink.href = "resume/";
+      const resumeTag = document.createElement("b");
+      resumeTag.textContent = "CV";
+      const resumeTitle = document.createElement("span");
+      resumeTitle.textContent = "个人简历 · 独立页面";
+      const resumeArrow = document.createElement("i");
+      resumeArrow.textContent = "↗";
+      resumeLink.append(resumeTag, resumeTitle, resumeArrow);
+      list.append(resumeLink);
       heading.append(list);
       overlayContent.append(heading);
     } else if (type === "detail" && id) {

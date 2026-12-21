@@ -174,6 +174,7 @@ title = "沟通观察与能力交付"
       <h2>能做什么，<br><em>用具体结果说明。</em></h2>
       <p class="slide-lead">有明确任务，可以先说明需求、资料和预期交付物，再确认是否适合承接。</p>
       <a class="contact-link" href="https://github.com/meilide38" target="_blank" rel="noopener">通过 GitHub 主页联系 <span>↗</span></a>
+      <a class="resume-link" href="resume/">查看个人简历 <span>↗</span></a>
       <button class="restart-button" type="button" data-go-first>回到第一屏 ↑</button>
     </div>
     <span class="end-mark" aria-hidden="true">A.</span>
@@ -183,6 +184,7 @@ title = "沟通观察与能力交付"
 <div class="top-capsule" id="top-capsule">
   <a class="capsule-brand" href="#s1" aria-label="回到封面"><span class="brand-dot">A.</span><span>工作档案</span></a>
   <span class="capsule-progress"><b id="progress-current">01</b><i>/</i><span id="progress-total">10</span></span>
+  <a class="capsule-resume" href="resume/">简历</a>
   <button class="capsule-menu" type="button" data-open-menu>目录 <span>☰</span></button>
 </div>
 
