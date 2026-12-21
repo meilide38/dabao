@@ -19,7 +19,7 @@
   let wheelQuietTimer = 0;
   let lastTap = 0;
   let lastTouchY = 0;
-  let toastReturn = false;
+  let lastTouchX = 0;
 
   const defaults = { slide: 0, samples: { s2: 0, s3: 0, s4: 0 }, liked: [], saved: [], overlay: null };
   let state = loadState();
@@ -27,7 +27,7 @@
   function loadState() {
     try {
       const parsed = JSON.parse(localStorage.getItem(KEY) || "null");
-      if (!parsed || typeof parsed !== "object") return structuredClone(defaults);
+      if (!parsed || typeof parsed !== "object") return JSON.parse(JSON.stringify(defaults));
       return {
         slide: clamp(Number(parsed.slide) || 0, 0, slides.length - 1),
         samples: { ...defaults.samples, ...(parsed.samples || {}) },
@@ -309,26 +309,39 @@
     } else if (first) setSlide(0);
   });
 
+  function doubleTapLike(x, y) {
+    toggleSet("liked");
+    floatHeart(x, y);
+  }
+
+  document.addEventListener("dblclick", event => {
+    if (overlayType || event.target.closest("button, a, .overlay")) return;
+    doubleTapLike(event.clientX, event.clientY);
+  });
+
   document.addEventListener("pointerup", event => {
-    if (event.pointerType !== "touch" || overlayType) return;
+    if (event.pointerType !== "touch" || overlayType || event.target.closest("button, a, .overlay")) return;
     const now = Date.now();
     if (now - lastTap < 330) {
-      toggleSet("liked");
-      floatHeart(event.clientX, event.clientY);
+      doubleTapLike(event.clientX, event.clientY);
       lastTap = 0;
     } else lastTap = now;
   });
 
   document.addEventListener("touchstart", event => {
-    if (event.touches.length === 1) lastTouchY = event.touches[0].clientY;
+    if (event.touches.length === 1) {
+      lastTouchY = event.touches[0].clientY;
+      lastTouchX = event.touches[0].clientX;
+    }
   }, { passive: true });
   document.addEventListener("touchend", event => {
     if (overlayType || event.changedTouches.length !== 1) return;
-    const dy = lastTouchY - event.changedTouches[0].clientY;
-    if (Math.abs(dy) > 70 && ["s2", "s3", "s4"].includes(slides[activeIndex].id)) {
-      const id = slides[activeIndex].id;
-      const dx = event.changedTouches[0].clientX - (event.changedTouches[0].clientX || 0);
-      if (Math.abs(dx) > 70) setSample(id, Number(state.samples[id] || 0) + (dx > 0 ? -1 : 1));
+    const touch = event.changedTouches[0];
+    const dy = lastTouchY - touch.clientY;
+    const dx = touch.clientX - lastTouchX;
+    const id = slides[activeIndex].id;
+    if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) && ["s2", "s3", "s4"].includes(id)) {
+      setSample(id, Number(state.samples[id] || 0) + (dx < 0 ? 1 : -1));
     }
   }, { passive: true });
 
@@ -361,7 +374,7 @@
     currentEl.textContent = String(activeIndex + 1).padStart(2, "0");
     captionEl.textContent = slides[activeIndex].dataset.subtitle || "";
     updateActions();
-    if (hadSavedPosition && !initialHash) toast("已回到上次看到的位置 · " + String(activeIndex + 1).padStart(2, "0") + " / " + String(slides.length).padStart(2, "0"), 3000);
+    if (hadSavedPosition && (!initialHash || (initialHash.type === "slide" && initialHash.index === state.slide))) toast("已回到上次看到的位置 · " + String(activeIndex + 1).padStart(2, "0") + " / " + String(slides.length).padStart(2, "0"), 3000);
   });
   window.addEventListener("popstate", syncFromLocation);
   window.addEventListener("hashchange", syncFromLocation);
