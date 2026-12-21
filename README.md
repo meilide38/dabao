@@ -13,6 +13,18 @@
 
 简历页沿用网站的森林绿、纸白与莱姆绿配色，支持手机浏览，并提供「打印 / 保存 PDF」按钮和 A4 打印样式。首页顶部胶囊、目录浮层和结尾屏均有入口。
 
+## 倒数日页面
+
+独立倒数日页：https://meilide38.github.io/dabao/countdown/
+
+- 页面内容源：`content/countdown.md`
+- 页面模板：`templates/countdown.html`
+- 页面样式：`static/css/countdown.css`
+- 页面交互：`static/js/countdown.js`
+- 事件数据：`static/countdown.json`（由 CountAway Markdown 备份整理而来）
+
+页面按年份归档，显示每条记录「已经 / 还有多少天」，支持按状态、阶段筛选和关键词搜索。数据在构建时读取，无需额外接口。
+
 ## 技术结构
 
 - **Zola 0.23.6**：Rust 编写的静态网站生成器。

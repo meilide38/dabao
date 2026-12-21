@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17231d">
+  <meta name="description" content="{{ page.description }}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ page.title }}">
+  <meta property="og:description" content="{{ page.description }}">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%2317231d'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='32' font-weight='700' fill='%23d6ec8a'%3EA.%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="{{ get_url(path='css/countdown.css') }}?v=1">
+  <title>{{ page.title }}｜个人工作档案</title>
+</head>
+<body class="cd-page">
+  {% set data = load_data(path="countdown.json") %}
+  <header class="cd-bar">
+    <a class="cd-brand" href="{{ config.base_url }}/" aria-label="返回个人工作档案"><span class="brand-dot">A.</span><span>工作档案</span></a>
+    <nav class="cd-nav" aria-label="页面操作">
+      <span class="cd-nav-count">{{ data.total }} 个日子</span>
+      <a class="cd-nav-link" href="{{ config.base_url }}/">← 返回首页</a>
+    </nav>
+  </header>
+
+  <main class="cd-wrap">
+    <section class="cd-hero" aria-labelledby="cd-title">
+      <div class="cd-hero-copy">
+        <p class="cd-eyebrow">倒数日 <span>·</span> COUNTAWAY ARCHIVE</p>
+        <h1 id="cd-title">时间留下的<br><em>刻度。</em></h1>
+        <p class="cd-lead">从 {{ data.firstYear }} 到 {{ data.lastYear }}，{{ data.total }} 个被记住的日子。已经发生的，是走过的距离；还没到来的，是留给以后的问题。</p>
+      </div>
+      <div class="cd-stats" aria-label="档案统计">
+        <div class="cd-stat"><b>{{ data.total }}</b><span>个日子</span></div>
+        <div class="cd-stat"><b data-stat-past>—</b><span>已经发生</span></div>
+        <div class="cd-stat"><b data-stat-future>—</b><span>还在前方</span></div>
+        <div class="cd-stat cd-stat-next"><b data-stat-next>—</b><span>最近一件 · <i data-stat-next-date>—</i></span></div>
+      </div>
+    </section>
+
+    <section class="cd-shell" aria-label="倒数日档案">
+      <aside class="cd-side" aria-label="筛选">
+        <div class="cd-search">
+          <label for="cd-search-input">搜索</label>
+          <input id="cd-search-input" type="search" placeholder="搜标题或备注…" autocomplete="off" spellcheck="false">
+        </div>
+
+        <div class="cd-filter-group">
+          <p class="cd-filter-label">状态</p>
+          <div class="cd-filter-list" role="group" aria-label="按状态筛选">
+            <button type="button" data-status="all" aria-pressed="true">全部 <span>{{ data.total }}</span></button>
+            <button type="button" data-status="past" aria-pressed="false">已过去 <span data-count-past>—</span></button>
+            <button type="button" data-status="future" aria-pressed="false">未来 <span data-count-future>—</span></button>
+          </div>
+        </div>
+
+        <div class="cd-filter-group">
+          <p class="cd-filter-label">阶段</p>
+          <div class="cd-filter-list" role="group" aria-label="按阶段筛选">
+            <button type="button" data-phase="all" aria-pressed="true">全部阶段 <span>{{ data.total }}</span></button>
+            {% for p in data.phases %}
+            <button type="button" data-phase="{{ p.key }}" aria-pressed="false">{{ p.label }} <span>{{ p.count }}</span></button>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="cd-side-foot">
+          <button class="cd-reset" type="button" data-reset>重置筛选</button>
+          <p class="cd-result" data-result aria-live="polite">显示 {{ data.total }} / {{ data.total }} 条</p>
+        </div>
+      </aside>
+
+      <div class="cd-main" id="cd-list">
+        {% for y in data.years %}
+        <section class="cd-year" data-year="{{ y.year }}" id="y{{ y.year }}">
+          <header class="cd-year-head">
+            <h2>{{ y.year }}</h2>
+            <span>{{ y.events | length }} 条</span>
+          </header>
+          <div class="cd-grid{% if y.events | length == 1 %} cd-grid-single{% endif %}">
+            {% for e in y.events %}
+            <article class="cd-card" data-date="{{ e.date }}" data-phase="{{ e.phaseKey }}">
+              <header class="cd-card-top">
+                <time datetime="{{ e.date }}">{{ e.date | replace(from="-", to=".") }}</time>
+                <span class="cd-days" data-days>—</span>
+              </header>
+              <h3>{{ e.headline }}</h3>
+              {% if e.note %}
+              <div class="cd-note-wrap">
+                <p class="cd-note">{{ e.note }}</p>
+              </div>
+              {% endif %}
+              <footer class="cd-card-foot"><span class="cd-phase">{{ e.phase }}</span></footer>
+            </article>
+            {% endfor %}
+          </div>
+        </section>
+        {% endfor %}
+
+        <div class="cd-empty" data-empty hidden>
+          <p class="cd-empty-mark" aria-hidden="true">∅</p>
+          <h3>没有匹配的日子</h3>
+          <p>换个关键词，或者重置筛选再看。</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="cd-foot">
+      <p>数据来自倒数日备份 · 导出于 {{ data.exportedLabel }} · 共 {{ data.total }} 条</p>
+      <p><a href="{{ config.base_url }}/">← 回到个人工作档案</a></p>
+    </footer>
+  </main>
+
+  <button class="cd-top" type="button" data-to-top aria-label="回到顶部">↑</button>
+  <script src="{{ get_url(path='js/countdown.js') }}?v=1" defer></script>
+</body>
+</html>

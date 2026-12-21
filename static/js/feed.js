@@ -142,6 +142,17 @@
       resumeArrow.textContent = "↗";
       resumeLink.append(resumeTag, resumeTitle, resumeArrow);
       list.append(resumeLink);
+      const countdownLink = document.createElement("a");
+      countdownLink.className = "menu-item menu-item-link";
+      countdownLink.href = "countdown/";
+      const countdownTag = document.createElement("b");
+      countdownTag.textContent = "65";
+      const countdownTitle = document.createElement("span");
+      countdownTitle.textContent = "倒数日 · 时间档案";
+      const countdownArrow = document.createElement("i");
+      countdownArrow.textContent = "↗";
+      countdownLink.append(countdownTag, countdownTitle, countdownArrow);
+      list.append(countdownLink);
       heading.append(list);
       overlayContent.append(heading);
     } else if (type === "detail" && id) {
