@@ -14,10 +14,7 @@
 </head>
 <body class="resume-page">
   <header class="resume-bar">
-    <a class="resume-brand" href="{{ config.base_url }}/" aria-label="返回个人工作档案">
-      <span class="brand-dot">A.</span>
-      <span>工作档案</span>
-    </a>
+    <a class="resume-brand" href="{{ config.base_url }}/" aria-label="返回个人工作档案"><span class="brand-dot">A.</span><span>工作档案</span></a>
     <nav class="resume-nav" aria-label="页面操作">
       <a class="resume-nav-link" href="{{ config.base_url }}/">← 返回首页</a>
       <button class="resume-print" type="button" data-print>打印 / 保存 PDF</button>
@@ -27,120 +24,89 @@
   <main class="resume-wrap">
     <article class="resume-sheet">
       <header class="resume-hero">
-        <p class="resume-eyebrow">个人简历 · RESUME / 2026</p>
-        <h1>陈永桔</h1>
-        <p class="resume-target">求职意向：<strong>销售</strong><span class="resume-dot">·</span>期望城市：<strong>广州</strong></p>
+        <div class="hero-identity">
+          <p class="resume-eyebrow">个人简历 <span>·</span> RESUME / 2026</p>
+          <h1>陈永桔</h1>
+          <p class="resume-target">求职意向 <strong>销售</strong><i>·</i>期望城市 <strong>广州</strong></p>
+        </div>
         <ul class="resume-contact" aria-label="基本信息与联系方式">
-          <li>男</li>
-          <li>22 岁</li>
-          <li>应届毕业生</li>
-          <li><a href="tel:13244677916">13244677916</a></li>
-          <li><a href="mailto:annbnn24440@outlook.com">annbnn24440@outlook.com</a></li>
+          <li><span>出生</span><strong>2004.07.25</strong></li>
+          <li><span>年龄</span><strong data-age data-birthdate="2004-07-25">计算中</strong></li>
+          <li><span>学历</span><strong>大专 · 应届毕业生</strong></li>
+          <li><span>电话</span><strong><a href="tel:13244677916">13244677916</a></strong></li>
+          <li><span>邮箱</span><strong><a href="mailto:annbnn24440@outlook.com">annbnn24440@outlook.com</a></strong></li>
         </ul>
         <span class="resume-hero-mark" aria-hidden="true">A.</span>
       </header>
 
-      <section class="resume-section" aria-labelledby="resume-sec-1">
-        <div class="resume-section-head">
-          <span class="resume-index">01</span>
-          <h2 id="resume-sec-1">个人优势</h2>
-        </div>
-        <p class="resume-lead">目前为应届毕业生，具备实际<strong>客户对接、订单管理及生产跟单</strong>经验，熟悉客户需求沟通、订单录入、交易跟进、生产协调及售后服务等业务流程。熟练运用 <strong>Excel</strong> 进行数据整理、统计分析及台账管理，具备 <strong>ERP 系统</strong>操作、订单数据维护和业务流程协调能力。同时掌握 <strong>Linux（CentOS / Ubuntu）</strong>基础运维、VMware 虚拟化及 Shell 脚本基础，具备一定的软件部署、故障排查和技术支持能力，并熟悉 Adobe Illustrator、Photoshop 等设计软件及视频剪辑。</p>
-        <ul class="resume-tags" aria-label="关键词">
-          <li>客户对接</li>
-          <li>订单管理</li>
-          <li>生产跟单</li>
-          <li>Excel 台账</li>
-          <li>ERP 系统</li>
-          <li>Linux 基础运维</li>
-          <li>VMware / Shell</li>
-          <li>设计工具与视频剪辑</li>
-        </ul>
-      </section>
+      <div class="resume-content">
+        <div class="resume-column resume-sidebar">
+          <section class="resume-section" aria-labelledby="resume-sec-1">
+            <div class="resume-section-head"><span class="resume-index">01</span><h2 id="resume-sec-1">个人优势</h2></div>
+            <p class="resume-lead">具备<strong>客户对接、订单管理及生产跟单</strong>经验，熟悉需求沟通、订单录入、交易跟进、生产协调与售后服务。熟练使用 <strong>Excel</strong> 整理数据、统计进度及维护台账，具备 <strong>ERP</strong> 操作、订单数据维护和流程协调能力；掌握 <strong>Linux（CentOS / Ubuntu）</strong>基础运维、VMware 虚拟化、Shell 脚本及软件部署、故障排查，也熟悉 Adobe Illustrator、Photoshop 与视频剪辑。</p>
+            <ul class="resume-tags" aria-label="能力关键词">
+              <li>客户沟通</li><li>订单管理</li><li>生产跟单</li><li>Excel</li><li>ERP</li><li>Linux</li><li>VMware / Shell</li><li>AI / PS</li>
+            </ul>
+          </section>
 
-      <section class="resume-section" aria-labelledby="resume-sec-2">
-        <div class="resume-section-head">
-          <span class="resume-index">02</span>
-          <h2 id="resume-sec-2">教育经历</h2>
+          <section class="resume-section" aria-labelledby="resume-sec-2">
+            <div class="resume-section-head"><span class="resume-index">02</span><h2 id="resume-sec-2">教育经历</h2></div>
+            <div class="resume-edu">
+              <h3>广东职业技术学院</h3>
+              <p>大专 · 纺织品检验与贸易</p>
+              <span class="resume-period">2023 — 2026</span>
+            </div>
+          </section>
+
+          <section class="resume-section" aria-labelledby="resume-sec-4">
+            <div class="resume-section-head"><span class="resume-index">04</span><h2 id="resume-sec-4">专业技能</h2></div>
+            <div class="resume-skills">
+              <article class="resume-skill-card"><h3>销售与业务</h3><p>需求沟通、订单建立、交期跟进、售后履约、客户维护、Excel 台账</p></article>
+              <article class="resume-skill-card"><h3>IT 与运维</h3><p>Linux、阿里云 / 腾讯云、VMware 虚拟化、Shell 脚本、基础故障排查</p></article>
+              <article class="resume-skill-card"><h3>办公与设计</h3><p>Office、Excel、Adobe Illustrator、Photoshop、CorelDRAW、视频剪辑</p></article>
+            </div>
+          </section>
         </div>
-        <div class="resume-edu">
-          <div>
-            <h3>广东职业技术学院</h3>
-            <p>大专 · 纺织品检验与贸易</p>
+
+        <section class="resume-section resume-experience" aria-labelledby="resume-sec-3">
+          <div class="resume-section-head"><span class="resume-index">03</span><h2 id="resume-sec-3">实习经历</h2></div>
+          <div class="resume-timeline">
+            <article class="resume-job">
+              <header class="resume-job-head">
+                <div><h3>广州鸿进纸包装制品有限公司</h3><p class="resume-role">销售文员</p></div>
+                <span class="resume-period">2026.01 — <time data-current-month>2026.12</time></span>
+              </header>
+              <ul class="resume-bullets">
+                <li><b>印前文件处理：</b>使用 Adobe Illustrator、CorelDRAW 核对印前文件，了解出血、分色及专色通道等工艺要求。</li>
+                <li><b>Excel 数据管理：</b>整理订单数据、统计生产进度、维护销售台账并核对数据。</li>
+                <li><b>ERP 操作与维护：</b>录入订单信息、更新数据、跟踪生产流程并进行系统基础维护。</li>
+                <li><b>订单与生产协调：</b>对接客户订单、跟进生产进度和交期，协调技术部门与生产车间，处理执行异常。</li>
+                <li><b>客户与销售支持：</b>确认订单需求、整理销售数据、维护客户关系与业务台账。</li>
+              </ul>
+            </article>
+
+            <article class="resume-job">
+              <header class="resume-job-head">
+                <div><h3>广州市克莱斯特建材科技有限公司</h3><p class="resume-role">销售顾问实习生</p></div>
+                <span class="resume-period">2025.09 — 2026.01</span>
+              </header>
+              <ul class="resume-bullets">
+                <li><b>企业软件方案支持：</b>对接 TikTok 海外业务需求，了解跨境网络、云端算力及软件部署，协助提供阿里云、腾讯云方案建议。</li>
+                <li><b>系统部署与维护：</b>使用 Linux、VMware 配置业务环境、部署软件并排查基础故障。</li>
+                <li><b>客户需求沟通：</b>协调技术与业务部门，将需求转化为可执行方案，跟进系统使用和售后问题。</li>
+                <li><b>自动化效率优化：</b>了解 Shell 脚本及自动化运维工具，可用于简化重复操作和基础维护。</li>
+              </ul>
+            </article>
           </div>
-          <span class="resume-period">2023 — 2026</span>
-        </div>
-      </section>
-
-      <section class="resume-section" aria-labelledby="resume-sec-3">
-        <div class="resume-section-head">
-          <span class="resume-index">03</span>
-          <h2 id="resume-sec-3">实习经历</h2>
-        </div>
-        <div class="resume-timeline">
-          <article class="resume-job">
-            <header class="resume-job-head">
-              <div>
-                <h3>广州鸿进纸包装制品有限公司</h3>
-                <p class="resume-role">销售文员</p>
-              </div>
-              <span class="resume-period">2026.01 — 2026.09</span>
-            </header>
-            <ul class="resume-bullets">
-              <li><b>印前文件处理</b>：使用 Adobe Illustrator、CorelDRAW 核对印前文件，了解出血、分色及专色通道等印前工艺要求。</li>
-              <li><b>Excel 数据管理</b>：熟练运用 Excel 进行订单数据整理、生产进度统计、销售台账维护及数据核对，提升日常办公与订单管理效率。</li>
-              <li><b>ERP 系统操作与维护</b>：负责订单信息录入、数据更新、生产流程跟踪及系统基础维护，确保业务数据准确、流程衔接顺畅。</li>
-              <li><b>订单与生产协调</b>：负责客户订单对接、生产进度跟进、交期协调，沟通技术部门与生产车间，及时处理订单执行过程中的异常问题。</li>
-              <li><b>客户与销售支持</b>：协助客户沟通、订单需求确认及销售数据整理，维护客户关系与业务台账。</li>
-            </ul>
-          </article>
-
-          <article class="resume-job">
-            <header class="resume-job-head">
-              <div>
-                <h3>广州市克莱斯特建材科技有限公司</h3>
-                <p class="resume-role">销售顾问实习生</p>
-              </div>
-              <span class="resume-period">2025.09 — 2026.01</span>
-            </header>
-            <ul class="resume-bullets">
-              <li><b>企业软件方案支持</b>：对接 TikTok 海外业务相关需求，了解跨境网络、云端算力及软件部署需求，协助提供阿里云、腾讯云等云服务方案建议。</li>
-              <li><b>系统部署与维护</b>：使用 Linux、VMware 等工具进行业务环境配置、软件部署及基础故障排查，保障系统正常运行。</li>
-              <li><b>客户需求沟通</b>：协调技术与业务部门，将技术需求转化为可执行的解决方案，跟进系统使用情况及售后问题。</li>
-              <li><b>自动化与效率优化</b>：了解 Shell 脚本及自动化运维工具，可用于简化重复操作、优化基础维护流程。</li>
-            </ul>
-          </article>
-        </div>
-      </section>
-
-      <section class="resume-section" aria-labelledby="resume-sec-4">
-        <div class="resume-section-head">
-          <span class="resume-index">04</span>
-          <h2 id="resume-sec-4">专业技能</h2>
-        </div>
-        <div class="resume-skills">
-          <article class="resume-skill-card">
-            <h3>销售</h3>
-            <p>需求沟通、订单建立、交期跟进、售后履约、Excel 台账管理</p>
-          </article>
-          <article class="resume-skill-card">
-            <h3>IT</h3>
-            <p>Linux 基础运维、阿里云 / 腾讯云配置、VMware 虚拟化、Shell 脚本</p>
-          </article>
-          <article class="resume-skill-card">
-            <h3>工具</h3>
-            <p>Office 办公套件、AI（Illustrator）、CorelDRAW</p>
-          </article>
-        </div>
-      </section>
+        </section>
+      </div>
 
       <footer class="resume-foot">
-        <p>本页为个人简历；更多沟通观察与能力交付说明见 <a href="{{ config.base_url }}/">个人工作档案</a>。</p>
+        <p>更多沟通观察与能力交付说明：<a href="{{ config.base_url }}/">个人工作档案</a></p>
         <p class="resume-foot-meta">陈永桔 · 13244677916 · annbnn24440@outlook.com</p>
       </footer>
     </article>
   </main>
-
   <script src="{{ get_url(path='js/resume.js') }}" defer></script>
 </body>
 </html>
