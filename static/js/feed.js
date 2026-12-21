@@ -238,12 +238,11 @@
   function handleWheel(event) {
     if (overlayType) return;
     event.preventDefault();
-    if (wheelLock) return;
-    if (Math.abs(event.deltaY) < 8) return;
+    clearTimeout(wheelQuietTimer);
+    wheelQuietTimer = setTimeout(() => { wheelLock = false; }, 320);
+    if (wheelLock || Math.abs(event.deltaY) < 8) return;
     wheelLock = true;
     navigate(event.deltaY > 0 ? 1 : -1);
-    clearTimeout(wheelQuietTimer);
-    wheelQuietTimer = setTimeout(() => { wheelLock = false; }, 900);
   }
 
   feed.addEventListener("scroll", () => {
@@ -251,7 +250,7 @@
     feed._scrollFrame = requestAnimationFrame(() => {
       feed._scrollFrame = 0;
       if (overlayType) return;
-      const next = clamp(Math.round(feed.scrollTop / Math.max(1, window.innerHeight)), 0, slides.length - 1);
+      const next = clamp(Math.round(feed.scrollTop / Math.max(1, feed.clientHeight)), 0, slides.length - 1);
       if (next !== activeIndex) {
         activeIndex = next;
         currentEl.textContent = String(next + 1).padStart(2, "0");
@@ -357,7 +356,7 @@
     activeIndex = initialHash.index;
     setSlide(activeIndex, { scroll: false, history: false });
   } else if (initialHash && initialHash.type === "detail") {
-    activeIndex = state.slide;
+    activeIndex = 4 + Number(initialHash.id.slice(-2)) - 1;
     setSlide(activeIndex, { scroll: false, history: false });
     showOverlay("detail", initialHash.id, false);
   } else if (initialHash && initialHash.type === "menu") {
@@ -370,7 +369,7 @@
     history.replaceState({ slide: activeIndex }, "", slideHash(activeIndex));
   }
   requestAnimationFrame(() => {
-    feed.scrollTop = slides[activeIndex].offsetTop;
+    feed.scrollTop = activeIndex * feed.clientHeight;
     currentEl.textContent = String(activeIndex + 1).padStart(2, "0");
     captionEl.textContent = slides[activeIndex].dataset.subtitle || "";
     updateActions();
@@ -378,5 +377,5 @@
   });
   window.addEventListener("popstate", syncFromLocation);
   window.addEventListener("hashchange", syncFromLocation);
-  window.addEventListener("resize", () => { feed.scrollTop = slides[activeIndex].offsetTop; });
+  window.addEventListener("resize", () => { feed.scrollTop = activeIndex * feed.clientHeight; });
 })();
