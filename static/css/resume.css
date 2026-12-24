@@ -188,3 +188,17 @@ a:focus-visible,button:focus-visible { outline: 2px solid var(--lime); outline-o
   .resume-bullets li { font-size: 8.6pt; line-height: 1.52; }
   .resume-foot { padding: 2mm 4mm 0; font-size: 7.6pt; }
 }
+
+/* 2026-12 改版：单栏、墨绿 + 暗金 */
+:root{--ink:#1f2a28;--muted:#66706d;--sheet:#fffdf8;--forest:#103a34;--lime:#c6a15b;--line:#e8e1d0}
+body{background:#ece8dd}body::before{display:none}
+.resume-bar{background:#103a34}
+.resume-wrap{max-width:880px;margin-inline:auto}
+.resume-hero{background:#103a34;color:#fffdf8;border-bottom:4px solid #c6a15b}
+.resume-hero-mark{display:none}
+.resume-content{display:block}
+.resume-section h2{font-family:var(--serif);color:#103a34;border-bottom:1px solid #c6a15b;padding-bottom:6px;flex:1}
+.resume-period{color:#8a6a2a}
+.resume-skills{grid-template-columns:1fr}
+@media print{.resume-hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.resume-hero{grid-template-columns:1fr}.resume-contact{max-width:none}

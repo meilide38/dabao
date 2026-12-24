@@ -1,5 +1,2 @@
-{% extends "base.html" %}
-{% block title %}沟通观察与能力交付｜个人工作档案{% endblock title %}
-{% block content %}
-{{ section.content | safe }}
-{% endblock content %}
+{% set page = get_page(path="resume.md") %}
+{% include "resume.html" %}
