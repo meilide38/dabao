@@ -2,14 +2,16 @@
 
 ## 在线网站
 
-- **Cloudflare Pages（主站）**：https://dabao-ca6.pages.dev/
+- **Cloudflare Workers（主站）**：https://dabao-site.3334393082.workers.dev/
+- **Cloudflare Pages（备用站）**：https://dabao-ca6.pages.dev/
 - **GitHub Pages（备用镜像）**：https://meilide38.github.io/dabao/
-- **简历页面（Cloudflare）**：https://dabao-ca6.pages.dev/resume/
+- **简历页面（Workers）**：https://dabao-site.3334393082.workers.dev/resume/
+- **简历页面（Pages）**：https://dabao-ca6.pages.dev/resume/
 - **简历页面（GitHub Pages）**：https://meilide38.github.io/dabao/resume/
 
 ## 个人简历页面
 
-独立简历页：https://meilide38.github.io/dabao/resume/
+独立简历页：https://dabao-site.3334393082.workers.dev/resume/（备用：https://meilide38.github.io/dabao/resume/）
 
 - 页面内容源：`content/resume.md`
 - 页面模板：`templates/resume.html`
@@ -20,7 +22,7 @@
 
 ## 倒数日页面
 
-独立倒数日页：https://meilide38.github.io/dabao/countdown/
+独立倒数日页：https://dabao-site.3334393082.workers.dev/countdown/（备用：https://meilide38.github.io/dabao/countdown/）
 
 - 页面内容源：`content/countdown.md`
 - 页面模板：`templates/countdown.html`
@@ -32,7 +34,7 @@
 
 ## 项目档案页面
 
-独立项目页：https://meilide38.github.io/dabao/project/
+独立项目页：https://dabao-site.3334393082.workers.dev/project/（备用：https://meilide38.github.io/dabao/project/）
 
 - 页面内容源：`content/project.md`
 - 页面模板：`templates/project.html`
@@ -49,7 +51,8 @@
 - **Tera**：Zola 内置模板引擎，负责页面布局。
 - **Markdown**：维护页面文字内容。
 - **CSS**：响应式布局、排版和视觉样式。
-- **Cloudflare Pages**：连接 GitHub `main` 分支，自动构建并发布正式网站。
+- **Cloudflare Workers Static Assets**：连接 GitHub `main` 分支，通过 Workers Builds 执行 Zola 检查、构建和部署，作为正式网站。
+- **Cloudflare Pages**：旧部署保留作为备用站，不删除。
 - **GitHub Actions + GitHub Pages**：监听 `main` 分支的 push 自动检查、构建并发布备用镜像；也支持手动触发。
 
 页面不依赖浏览器端 WebAssembly，也不需要运行时服务器或数据库。
@@ -57,8 +60,9 @@
 ## 版本控制与网站部署
 
 - **源码版本以 Git 提交为准**：每次修改都保留独立 commit，可通过完整 commit SHA 精确定位或回退。
-- **自动部署分支**：Cloudflare Pages 与 GitHub Pages 均跟随 `main` 分支更新。
-- **Cloudflare Pages**：由 Cloudflare 的 Git 集成独立构建和发布，不依赖 GitHub Actions。
+- **自动部署分支**：Cloudflare Workers、Cloudflare Pages 备用站与 GitHub Pages 均跟随 `main` 分支更新。
+- **Cloudflare Workers**：由 Cloudflare Workers Builds 独立构建和发布，不依赖 GitHub Actions。
+- **Cloudflare Pages**：旧项目继续保留并跟随 `main` 分支部署，作为回滚备用。
 - **GitHub Pages**：由 `.github/workflows/pages.yml` 执行 `zola check`、构建和部署；支持 `push` 到 `main` 自动触发，也支持 `workflow_dispatch` 手动触发。
 - **回滚方式**：将代码恢复到目标 commit，再推送到 `main`，两个托管平台会按各自部署流程更新。
 - **不自动创建 Git Tag 或 GitHub Release**：网站部署不等于软件发行版。
