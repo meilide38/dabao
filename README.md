@@ -1,6 +1,11 @@
 # 个人工作档案网站
 
-网站地址：https://meilide38.github.io/dabao/
+## 在线网站
+
+- **Cloudflare Pages（主站）**：https://dabao-ca6.pages.dev/
+- **GitHub Pages（备用镜像）**：https://meilide38.github.io/dabao/
+- **简历页面（Cloudflare）**：https://dabao-ca6.pages.dev/resume/
+- **简历页面（GitHub Pages）**：https://meilide38.github.io/dabao/resume/
 
 ## 个人简历页面
 
@@ -44,19 +49,19 @@
 - **Tera**：Zola 内置模板引擎，负责页面布局。
 - **Markdown**：维护页面文字内容。
 - **CSS**：响应式布局、排版和视觉样式。
-- **GitHub Actions + GitHub Pages**：手动检查、构建并发布静态文件。
+- **Cloudflare Pages**：连接 GitHub `main` 分支，自动构建并发布正式网站。
+- **GitHub Actions + GitHub Pages**：监听 `main` 分支的 push 自动检查、构建并发布备用镜像；也支持手动触发。
 
 页面不依赖浏览器端 WebAssembly，也不需要运行时服务器或数据库。
 
 ## 版本控制与网站部署
 
 - **源码版本以 Git 提交为准**：每次修改都保留独立 commit，可通过完整 commit SHA 精确定位或回退。
-- **正式部署只从 main 分支手动触发**：push、Pull Request 和功能分支不会自动覆盖线上网站。
-- **部署版本号格式**：`YYYYMMDDHHmm-r运行编号.尝试编号`，时间采用 Asia/Shanghai（北京时间）。例如：`202612221430-r18.1`。
-- **部署版本不等于源码版本**：同一份 Git 提交可以重复部署，每次部署都有独立编号；真正的源码身份仍由 commit SHA 确定。
-- **线上版本记录**：每次构建都会生成 `/version.json`，记录部署编号、北京时间、分支、完整 commit SHA 和 Zola 版本。
-- **回滚方式**：先将代码回退到目标 commit，再从 main 手动运行部署工作流；不通过覆盖历史提交来回滚。
-- **不自动创建 Git Tag 或 GitHub Release**：静态网站部署记录保存在 Actions 运行记录和 `/version.json`，避免把每次网站部署误当成软件发行版。
+- **自动部署分支**：Cloudflare Pages 与 GitHub Pages 均跟随 `main` 分支更新。
+- **Cloudflare Pages**：由 Cloudflare 的 Git 集成独立构建和发布，不依赖 GitHub Actions。
+- **GitHub Pages**：由 `.github/workflows/pages.yml` 执行 `zola check`、构建和部署；支持 `push` 到 `main` 自动触发，也支持 `workflow_dispatch` 手动触发。
+- **回滚方式**：将代码恢复到目标 commit，再推送到 `main`，两个托管平台会按各自部署流程更新。
+- **不自动创建 Git Tag 或 GitHub Release**：网站部署不等于软件发行版。
 
 ## 本地预览
 
